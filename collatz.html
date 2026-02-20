@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Conjetura de Collatz</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI, Arial;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#333;
+}
+
+.card{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    width:420px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+    animation:fade 0.6s ease;
+}
+
+@keyframes fade{
+    from{transform:translateY(30px); opacity:0;}
+    to{transform:translateY(0); opacity:1;}
+}
+
+h1{
+    margin-top:0;
+    color:#4a4a4a;
+}
+
+input{
+    width:150px;
+    padding:12px;
+    font-size:18px;
+    border-radius:10px;
+    border:2px solid #ddd;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus{
+    border-color:#667eea;
+    box-shadow:0 0 10px rgba(102,126,234,0.4);
+}
+
+button{
+    margin-top:15px;
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    background:#667eea;
+    color:white;
+    cursor:pointer;
+    transition:0.25s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#5563d1;
+}
+
+#resultado{
+    margin-top:25px;
+    padding:15px;
+    background:#f4f6ff;
+    border-radius:12px;
+    font-size:16px;
+    word-wrap:break-word;
+    max-height:200px;
+    overflow:auto;
+}
+
+.info{
+    margin-top:10px;
+    font-weight:bold;
+    color:#555;
+}
+
+/* Assinatura */
+.assinatura{
+    position:fixed;
+    bottom:15px;
+    right:20px;
+    font-size:14px;
+    color:white;
+    font-weight:500;
+    opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🔢 Conjetura de Collatz</h1>
+    <p>Insere um número positivo</p>
+
+    <input id="n" type="number" min="1" placeholder="Ex: 9">
+    <br>
+    <button onclick="calc()">Calcular</button>
+
+    <div id="resultado"></div>
+    <div class="info" id="passos"></div>
+</div>
+
+<div class="assinatura">
+    Pedro Coelho 11º A 2026
+</div>
+
+<script>
+function collatz(k){
+    let seq=[k];
+
+    while(k>1){
+        if(k%2===0)
+            k=k/2;
+        else
+            k=3*k+1;
+
+        seq.push(k);
+    }
+    return seq;
+}
+
+function calc(){
+    let n=Number(document.getElementById("n").value);
+
+    if(!n || n<1){
+        document.getElementById("resultado").innerHTML="⚠ Número inválido";
+        document.getElementById("passos").innerHTML="";
+        return;
+    }
+
+    let s=collatz(n);
+
+    document.getElementById("resultado").innerHTML=
+        "<b>Sequência:</b><br>"+s.join(" → ");
+
+    document.getElementById("passos").innerHTML=
+        "Total de passos: "+(s.length-1);
+}
+</script>
+
+</body>
+</html>
